@@ -1,0 +1,10 @@
+{
+  "name": "hexa-dominion-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/core/Game.js && node --check src/data/map.js && node --check src/render/Renderer.js && node --check src/systems/ai.js && node --check src/systems/combat.js && node --check src/ui/UI.js && node --check src/utils/assets.js && node --check src/utils/random.js",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}

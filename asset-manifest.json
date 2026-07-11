@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "art_direction": "Atlas de poche science-fantasy, lisible sur mobile, avec iles hexagonales pastel, figurines lumineuses et interface cuivre sur bleu nuit",
+  "assets": [
+    {
+      "id": "kenney-hexagon-tiles",
+      "origin": "downloaded",
+      "kind": "2d-pack",
+      "source_url": "https://kenney.nl/assets/hexagon-tiles",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "local_paths": [
+        "public/assets/third-party/kenney-hexagon-tiles"
+      ],
+      "used_for": [
+        "terrain hexagonal",
+        "ocean",
+        "arbres et rochers",
+        "figurines des trois factions"
+      ],
+      "modifications": "Aucune; fichiers PNG utilises directement"
+    },
+    {
+      "id": "kenney-board-game-icons",
+      "origin": "downloaded",
+      "kind": "icon-pack",
+      "source_url": "https://kenney.nl/assets/board-game-icons",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "local_paths": [
+        "public/assets/third-party/kenney-board-game-icons"
+      ],
+      "used_for": [
+        "ressources du HUD",
+        "capitales",
+        "fortifications",
+        "actions tactiques"
+      ],
+      "modifications": "Aucune; fichiers PNG utilises directement"
+    },
+    {
+      "id": "kenney-ui-adventure",
+      "origin": "downloaded",
+      "kind": "ui-pack",
+      "source_url": "https://kenney.nl/assets/ui-pack-adventure",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "local_paths": [
+        "public/assets/third-party/kenney-ui-adventure"
+      ],
+      "used_for": [
+        "panneaux",
+        "boutons",
+        "motif de fond",
+        "barres de progression"
+      ],
+      "modifications": "Aucune; fichiers PNG utilises directement avec mise a l'echelle CSS"
+    }
+  ],
+  "visual_requirements": [
+    {
+      "id": "world-terrain",
+      "role": "Iles, biomes et ocean de la carte",
+      "priority": "hero",
+      "strategy": "downloaded",
+      "asset_ids": [
+        "kenney-hexagon-tiles"
+      ]
+    },
+    {
+      "id": "player-army",
+      "role": "Figurines de la faction du joueur",
+      "priority": "hero",
+      "strategy": "downloaded",
+      "asset_ids": [
+        "kenney-hexagon-tiles"
+      ]
+    },
+    {
+      "id": "enemy-armies",
+      "role": "Figurines des deux factions adverses",
+      "priority": "major",
+      "strategy": "downloaded",
+      "asset_ids": [
+        "kenney-hexagon-tiles"
+      ]
+    },
+    {
+      "id": "strategic-structures",
+      "role": "Capitales, tours, ressources et ordres",
+      "priority": "major",
+      "strategy": "downloaded",
+      "asset_ids": [
+        "kenney-board-game-icons"
+      ]
+    },
+    {
+      "id": "mobile-interface",
+      "role": "Panneaux et boutons tactiles",
+      "priority": "major",
+      "strategy": "downloaded",
+      "asset_ids": [
+        "kenney-ui-adventure",
+        "kenney-board-game-icons"
+      ]
+    },
+    {
+      "id": "ownership-feedback",
+      "role": "Teintes de faction, selection, particules et pulsations de combat",
+      "priority": "structural",
+      "strategy": "code-primitive",
+      "asset_ids": [],
+      "exception": "Surcouches procedurales necessaires a la lisibilite tactique et aux retours d'action"
+    }
+  ]
+}

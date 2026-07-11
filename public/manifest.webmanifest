@@ -1,0 +1,11 @@
+{
+  "name": "Hexa Dominion",
+  "short_name": "Hexa",
+  "description": "Jeu de conquete tactique mobile en parties courtes",
+  "start_url": "../index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071725",
+  "theme_color": "#102b3a",
+  "lang": "fr"
+}

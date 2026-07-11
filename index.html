@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102b3a" />
+    <meta name="description" content="Hexa Dominion, jeu de conquête tactique mobile." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="./public/assets/third-party/kenney-hexagon-tiles/Tiles/tileMagic_full.png" />
+    <link rel="manifest" href="./public/manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css?v=1.0.1" />
+    <title>Hexa Dominion</title>
+  </head>
+  <body>
+    <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
+
+    <section id="loading-screen" class="screen-layer loading-screen" data-testid="loading-screen">
+      <div class="loading-emblem" aria-hidden="true">
+        <img src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/tileMagic_full.png" alt="" />
+        <img src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/alienBlue.png" alt="" />
+      </div>
+      <p class="eyebrow">Préparation de l'archipel</p>
+      <h1>Hexa Dominion</h1>
+      <div class="loading-track" aria-hidden="true"><span id="loading-bar"></span></div>
+      <p id="loading-label" class="loading-label">Chargement des atlas… 0%</p>
+    </section>
+
+    <section id="start-screen" class="screen-layer start-screen is-hidden" data-testid="start-screen">
+      <div class="start-card panel-skin">
+        <p class="eyebrow">Stratégie de poche</p>
+        <div class="hero-world" aria-hidden="true">
+          <img class="hero-tile hero-tile--left" src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/tileGrass_full.png" alt="" />
+          <img class="hero-tile hero-tile--center" src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/tileMagic_full.png" alt="" />
+          <img class="hero-tile hero-tile--right" src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/tileAutumn_full.png" alt="" />
+          <img class="hero-unit hero-unit--blue" src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/alienBlue.png" alt="" />
+          <img class="hero-unit hero-unit--yellow" src="./public/assets/third-party/kenney-hexagon-tiles/Tiles/alienYellow.png" alt="" />
+          <img class="hero-crown" src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/crown_a.png" alt="" />
+        </div>
+        <h1 class="game-logo"><span>HEXA</span> DOMINION</h1>
+        <p class="start-copy">Trois couronnes. Dix-neuf îles. Une seule domination.</p>
+        <button id="play-button" class="ui-button ui-button--gold ui-button--large" type="button" data-testid="play-button">
+          <span>Commencer la conquête</span>
+        </button>
+        <div class="start-actions">
+          <button id="rules-button" class="text-button" type="button">Comment jouer</button>
+          <button id="credits-button" class="text-button" type="button">Crédits</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="game-app" class="game-app is-hidden" aria-hidden="true" data-testid="game-app">
+      <header class="topbar">
+        <div class="brand-block">
+          <span class="brand-mark">H</span>
+          <div>
+            <p>HEXA</p>
+            <span>DOMINION</span>
+          </div>
+        </div>
+
+        <div class="resource-bar" aria-label="Ressources du joueur">
+          <div class="resource-chip" title="Éclats">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/dollar.png" alt="" />
+            <strong id="gold-value" data-testid="gold-value">0</strong>
+          </div>
+          <div class="resource-chip" title="Commandement">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/hourglass.png" alt="" />
+            <strong id="action-value" data-testid="action-value">0</strong>
+          </div>
+          <div class="resource-chip" title="Territoires">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/hexagon_tile.png" alt="" />
+            <strong id="territory-value" data-testid="territory-value">0</strong>
+          </div>
+        </div>
+
+        <button id="menu-button" class="icon-button" type="button" aria-label="Ouvrir l'aide">
+          <span aria-hidden="true">?</span>
+        </button>
+      </header>
+
+      <section class="board-section" aria-label="Carte tactique">
+        <div class="mission-pill">
+          <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/crown_b.png" alt="" />
+          <span>Capturez les 2 capitales</span>
+          <strong id="capital-progress">0/2</strong>
+        </div>
+        <canvas id="game-canvas" data-testid="game-canvas" aria-label="Carte hexagonale interactive"></canvas>
+        <div id="turn-banner" class="turn-banner" role="status" aria-live="polite">
+          <span>Tour</span><strong>1</strong>
+        </div>
+        <div id="phase-banner" class="phase-banner is-hidden" role="status" aria-live="polite">Les rivaux manœuvrent…</div>
+      </section>
+
+      <section class="command-panel panel-skin" aria-label="Commandes tactiques">
+        <div class="selection-row">
+          <div class="selection-icon" id="selection-icon" aria-hidden="true">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/hand_hexagon.png" alt="" />
+          </div>
+          <div class="selection-copy">
+            <p id="selection-kicker">Aucun territoire sélectionné</p>
+            <h2 id="selection-name" data-testid="selection-name">Choisissez une île bleue</h2>
+            <p id="selection-meta">Puis touchez une case voisine pour l'attaquer.</p>
+          </div>
+          <div id="selection-power" class="power-badge is-hidden" aria-label="Force du territoire">
+            <span>Force</span><strong>0</strong>
+          </div>
+        </div>
+
+        <div id="tactical-hint" class="tactical-hint" aria-live="polite">
+          <span class="hint-dot"></span>
+          <p>Touchez un territoire bleu pour préparer un ordre.</p>
+        </div>
+
+        <div class="action-grid">
+          <button id="recruit-button" class="action-button ui-button" type="button" disabled data-testid="recruit-button">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/pawns.png" alt="" />
+            <span><strong>Recruter</strong><small>3 éclats · +2 force</small></span>
+          </button>
+          <button id="fortify-button" class="action-button ui-button" type="button" disabled data-testid="fortify-button">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/structure_watchtower.png" alt="" />
+            <span><strong>Fortifier</strong><small>3 éclats · +1 défense</small></span>
+          </button>
+          <button id="end-turn-button" class="action-button action-button--end ui-button" type="button" data-testid="end-turn-button">
+            <img src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/arrow_right.png" alt="" />
+            <span><strong>Fin du tour</strong><small id="end-turn-detail">Revenu estimé +0</small></span>
+          </button>
+        </div>
+
+        <div class="log-strip">
+          <span id="turn-label" class="turn-label">TOUR 1</span>
+          <p id="log-message" data-testid="log-message">Votre bannière flotte sur l'archipel.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+    <dialog id="tutorial-dialog" class="game-dialog">
+      <form method="dialog" class="dialog-card panel-skin">
+        <p class="eyebrow">Briefing tactique</p>
+        <h2>Trois gestes pour régner</h2>
+        <ol class="tutorial-list">
+          <li>
+            <span>1</span>
+            <div><strong>Sélectionnez</strong><p>Touchez une île bleue contrôlée par votre faction.</p></div>
+          </li>
+          <li>
+            <span>2</span>
+            <div><strong>Conquérez</strong><p>Touchez une île voisine. Gardez toujours une unité en arrière.</p></div>
+          </li>
+          <li>
+            <span>3</span>
+            <div><strong>Développez</strong><p>Recrutez, fortifiez, puis terminez le tour pour percevoir vos revenus.</p></div>
+          </li>
+        </ol>
+        <div class="terrain-legend">
+          <span><i class="terrain terrain--green"></i> Plaine +2</span>
+          <span><i class="terrain terrain--stone"></i> Ruines +2 déf.</span>
+          <span><i class="terrain terrain--magic"></i> Éther +1 ordre</span>
+        </div>
+        <button id="tutorial-close" class="ui-button ui-button--gold ui-button--large" value="close">À moi l'archipel</button>
+      </form>
+    </dialog>
+
+    <dialog id="help-dialog" class="game-dialog">
+      <form method="dialog" class="dialog-card panel-skin">
+        <button class="dialog-close" value="close" aria-label="Fermer">×</button>
+        <p class="eyebrow">Manuel du commandant</p>
+        <h2>Règles rapides</h2>
+        <div class="rules-copy">
+          <p><strong>Attaquer :</strong> sélectionnez une île bleue avec au moins 2 unités, puis une voisine.</p>
+          <p><strong>Recruter :</strong> coûte 3 éclats et 1 ordre pour ajouter 2 unités.</p>
+          <p><strong>Fortifier :</strong> coûte 3 éclats et 1 ordre. La tour reste jusqu'à la capture.</p>
+          <p><strong>Objectif :</strong> faites tomber les capitales Ambre et Améthyste. Si la capitale Azur tombe, la partie est perdue.</p>
+        </div>
+        <button id="restart-button-help" class="ui-button ui-button--danger" value="close" type="button">Recommencer la partie</button>
+      </form>
+    </dialog>
+
+    <dialog id="credits-dialog" class="game-dialog">
+      <form method="dialog" class="dialog-card panel-skin">
+        <button class="dialog-close" value="close" aria-label="Fermer">×</button>
+        <p class="eyebrow">Crédits</p>
+        <h2>Un monde signé Kenney</h2>
+        <p class="credits-copy">Les terrains, figurines, icônes et panneaux proviennent des packs Hexagon Tiles, Board Game Icons et UI Pack - Adventure de Kenney, publiés sous licence CC0 1.0.</p>
+        <a class="credit-link" href="https://kenney.nl/assets" target="_blank" rel="noreferrer">Voir les packs officiels</a>
+        <button class="ui-button ui-button--gold" value="close">Fermer</button>
+      </form>
+    </dialog>
+
+    <dialog id="outcome-dialog" class="game-dialog outcome-dialog">
+      <div class="dialog-card panel-skin">
+        <img id="outcome-icon" class="outcome-icon" src="./public/assets/third-party/kenney-board-game-icons/PNG/Default%20(64px)/crown_a.png" alt="" />
+        <p id="outcome-kicker" class="eyebrow">L'archipel a parlé</p>
+        <h2 id="outcome-title">Victoire</h2>
+        <p id="outcome-copy">Les trois couronnes se rassemblent sous votre bannière.</p>
+        <dl class="outcome-stats">
+          <div><dt>Tour</dt><dd id="outcome-turn">0</dd></div>
+          <div><dt>Îles</dt><dd id="outcome-territories">0</dd></div>
+          <div><dt>Batailles</dt><dd id="outcome-battles">0</dd></div>
+        </dl>
+        <button id="restart-button" class="ui-button ui-button--gold ui-button--large" type="button">Nouvelle conquête</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/main.js?v=1.0.1"></script>
+  </body>
+</html>
