@@ -2,6 +2,10 @@
 
 Un jeu de conquête tactique mobile, jouable dans le navigateur.
 
+## Jouer en ligne
+
+[Ouvrir Hexa Dominion](https://comebaille.github.io/hexa-dominion/)
+
 ## Lancer le jeu
 
 ```bash
